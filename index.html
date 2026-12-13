@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lar Vivo — Casa Inteligente | App e painel de casa inteligente</title>
+<meta name="description" content="Lar Vivo Casa Inteligente: app de casa inteligente em vidro âmbar com painel ao vivo — luz, temperatura, cenas e consumo de apresentação que reagem em tempo real.">
+<link rel="canonical" href="https://rickdigitalestudio.github.io/lar-vivo-casa-inteligente/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Estúdio Rick Digital">
+<meta property="og:title" content="Lar Vivo — Casa Inteligente">
+<meta property="og:description" content="Três telas em vidro âmbar e um painel que responde: ajuste a luz, a temperatura e as cenas e veja a casa reagir. Atendimento.">
+<meta property="og:url" content="https://rickdigitalestudio.github.io/lar-vivo-casa-inteligente/">
+<meta property="og:image" content="https://rickdigitalestudio.github.io/lar-vivo-casa-inteligente/cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lar Vivo — Casa Inteligente">
+<meta name="twitter:description" content="Conceito de app de casa inteligente em vidro âmbar, com painel interativo ao vivo.">
+<meta name="twitter:image" content="https://rickdigitalestudio.github.io/lar-vivo-casa-inteligente/cover.svg">
+<meta name="theme-color" content="#1c1008">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1608'/%3E%3Cpath d='M14 34 32 18l18 16' fill='none' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='7' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160b05;--bg2:#241106;--ink:#fff7ec;--muted:#e8cdb2;--dim:#c9a582;
+  --amber:#ffb347;--amber2:#ff8a1e;--gold:#ffd27a;--cream:#fff3df;
+  --glass:rgba(255,214,170,.10);--glass2:rgba(255,214,170,.16);--line:rgba(255,205,155,.28);
+  --light:#ffd27a;--glow:.64;--cool:0;
+  --r:26px;--shadow:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+::selection{background:var(--amber);color:#2a1404}
+
+/* ---------- fundo ambiente ---------- */
+.ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(900px 560px at 82% 8%,rgba(255,138,30,.30),transparent 60%),
+  radial-gradient(760px 520px at 8% 30%,rgba(255,179,71,.16),transparent 62%),
+  radial-gradient(1000px 700px at 50% 115%,rgba(122,52,8,.55),transparent 65%),
+  linear-gradient(160deg,#2b1507 0%,#1a0d04 55%,#120801 100%)}
+.ambient::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,205,155,.20) 1px,transparent 1.4px);
+  background-size:22px 22px;mask-image:radial-gradient(70% 60% at 50% 38%,#000 30%,transparent 78%);opacity:.5}
+.neon-arc{position:absolute;right:-190px;top:-60px;width:560px;height:900px;border-radius:50%;
+  border:10px solid rgba(255,150,40,.85);filter:blur(2px) drop-shadow(0 0 34px rgba(255,138,30,.95));
+  border-left-color:transparent;border-bottom-color:rgba(255,150,40,.35);transform:rotate(14deg);opacity:.85}
+.room-blur{position:absolute;left:-120px;bottom:-160px;width:640px;height:520px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(90,140,160,.28),rgba(60,40,20,.12) 60%,transparent);filter:blur(30px)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(22,11,5,.72);border-bottom:1px solid rgba(255,205,155,.14)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Sora;font-weight:800;font-size:1.22rem;letter-spacing:.2px}
+.logo-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,210,122,.28),rgba(255,138,30,.14));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.4)}
+.logo small{display:block;font-family:Inter;font-weight:600;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.93rem}
+.nav nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:999px;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-amber{background:linear-gradient(135deg,var(--gold),var(--amber2));color:#331a03;box-shadow:0 14px 34px rgba(255,138,30,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(255,138,30,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:var(--glass2);transform:translateY(-2px)}
+.nav .btn{padding:11px 19px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px;text-align:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:var(--glass);
+  border:1px solid var(--line);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);backdrop-filter:blur(10px)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.04;font-weight:800;margin:24px auto 16px;max-width:15ch;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(92deg,var(--gold),var(--amber2) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:62ch;margin:0 auto;color:var(--muted);font-size:1.08rem}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:16px;font-size:.86rem;color:var(--dim)}
+
+/* ---------- telemóveis (3 telas vidro âmbar) ---------- */
+.phones{perspective:1600px;margin:52px auto 8px;max-width:1080px}
+.phones-row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2.6vw,34px);transform-style:preserve-3d;will-change:transform}
+.phone{flex:0 1 320px;min-width:0;border-radius:44px;padding:14px;position:relative;
+  background:linear-gradient(160deg,rgba(255,224,186,.20),rgba(120,62,20,.22) 55%,rgba(60,30,10,.35));
+  border:1px solid rgba(255,220,180,.45);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -18px 34px rgba(0,0,0,.35);
+  backdrop-filter:blur(18px)}
+.phone.mid{flex-basis:348px;transform:translateY(-22px)}
+.phone::after{content:"";position:absolute;inset:0;border-radius:44px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.20),transparent 34%,transparent 72%,rgba(255,170,80,.12))}
+.screen{border-radius:34px;overflow:hidden;position:relative;min-height:560px;display:flex;flex-direction:column;
+  background:linear-gradient(175deg,#7a4a22 0%,#4c2a10 46%,#2c1707 100%);
+  background:
+   radial-gradient(420px 300px at 50% -6%,color-mix(in srgb,var(--light) 42%,transparent),transparent 65%),
+   linear-gradient(175deg,#7a4a22 0%,#4c2a10 46%,#2c1707 100%);
+  border:1px solid rgba(255,220,180,.30);padding:20px 18px 16px;text-align:left}
+.screen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,230,200,.14) 1px,transparent 1.3px);background-size:18px 18px;opacity:.35;pointer-events:none}
+.screen>*{position:relative;z-index:1}
+.s-top{display:flex;align-items:center;gap:10px}
+.s-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:rgba(40,20,6,.45);border:1px solid rgba(255,220,180,.25);color:var(--cream)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,220,180,.22);background:rgba(50,26,8,.42);color:var(--muted);font:600 .8rem Inter;
+  padding:8px 15px;border-radius:999px;cursor:pointer;transition:.25s}
+.chip:hover{color:#fff}
+.chip.on{background:var(--cream);color:#3a1e05;border-color:var(--cream);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.s-title{font-family:Sora;font-size:1.42rem;font-weight:600;text-align:center;margin:20px 0 4px;letter-spacing:.01em}
+.s-sub{text-align:center;color:var(--muted);font-size:.86rem}
+
+/* luminária pendente */
+.lamp-zone{display:grid;justify-items:center;margin-top:2px}
+.cord{width:2px;height:74px;background:linear-gradient(#2b1606,#120801)}
+.shade{width:128px;height:52px;background:linear-gradient(180deg,#241206,#0d0602);border-radius:90px 90px 14px 14px/70px 70px 10px 10px;
+  box-shadow:inset 0 -8px 14px rgba(255,200,120,.25),0 14px 26px rgba(0,0,0,.5);position:relative}
+.shade::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:26px;height:12px;border-radius:6px;background:#170b03}
+.lamp-glow{width:210px;height:96px;margin-top:-8px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--light),transparent 72%);
+  opacity:calc(var(--glow)*.95);filter:blur(6px);transition:opacity .35s,background .35s}
+.arc-wrap{position:relative;width:248px;max-width:100%;margin:-46px auto 0;text-align:center}
+.arc-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.arc-track{fill:none;stroke:rgba(255,230,200,.30);stroke-width:2.4;stroke-linecap:round}
+.arc-val{fill:none;stroke:var(--cream);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .3s}
+.arc-dot{fill:#fff;stroke:rgba(120,60,10,.5);stroke-width:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:cx .3s,cy .3s}
+.big-num{font-family:Sora;font-size:2.5rem;font-weight:700;line-height:1;margin-top:-118px}
+.big-num sup{font-size:1.15rem;font-weight:600}
+.big-lab{color:var(--muted);font-size:.86rem;margin-bottom:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--amber),rgba(255,230,200,.28))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid rgba(140,75,15,.55);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,230,200,.3)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--amber)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid rgba(140,75,15,.55)}
+.dots{display:flex;justify-content:center;gap:16px;margin:10px 0 4px}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:.25s;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.dot.on{border-color:#fff;transform:scale(1.28);box-shadow:0 0 0 5px rgba(255,240,215,.22),0 6px 14px rgba(0,0,0,.45)}
+.s-nav{margin-top:auto;display:flex;justify-content:space-around;padding:13px 8px 4px;border-radius:22px;
+  background:rgba(46,24,7,.5);border:1px solid rgba(255,220,180,.18);backdrop-filter:blur(8px)}
+.s-nav span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.s-nav span.on{background:rgba(255,214,160,.20);color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* dashboard */
+.hello{font-family:Sora;font-size:1.55rem;font-weight:600;margin-top:16px}
+.hello-sub{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.avatar{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:Sora;
+  background:linear-gradient(145deg,var(--gold),var(--amber2));color:#3a1e05;border:2px solid rgba(255,255,255,.65)}
+.card{background:rgba(255,226,196,.13);border:1px solid rgba(255,226,196,.24);border-radius:22px;padding:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 30px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+.music{display:flex;gap:13px;align-items:center;margin:16px 0 14px}
+.cover-art{width:64px;height:64px;flex:0 0 64px;border-radius:16px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#3d6f86,#17303e 55%,#0d1c26)}
+.cover-art::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:16px;background:linear-gradient(90deg,transparent,#7fd4e8,transparent);opacity:.75;filter:blur(2px)}
+.cover-art::after{content:"";position:absolute;right:9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.music h4{font-size:.95rem;font-family:Sora}
+.music p{font-size:.8rem;color:var(--muted)}
+.progress{height:4px;border-radius:99px;background:rgba(255,230,200,.28);margin:9px 0 7px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--cream);border-radius:99px;transition:width .5s linear}
+.music-ctl{display:flex;align-items:center;gap:14px;color:var(--cream)}
+.music-ctl button{background:none;border:0;color:inherit;cursor:pointer;display:grid;place-items:center;padding:2px}
+.music-ctl .time{margin-left:auto;font-size:.76rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.mini-lamp{display:grid;justify-items:center;padding-top:2px}
+.mini-lamp .cord{height:30px}.mini-lamp .shade{width:76px;height:34px}
+.mini-lamp .lamp-glow{width:120px;height:52px}
+.card h5{font-size:.92rem;font-family:Sora;font-weight:600}
+.card .small{font-size:.78rem;color:var(--muted)}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.card.light-card{background:linear-gradient(160deg,#fff8ec,#ffe9c9);color:#3a2110;border-color:rgba(255,255,255,.7)}
+.card.light-card .small{color:#8a6a45}
+.alarm-time{font-family:Sora;font-size:1.55rem;font-weight:700;line-height:1.1}
+.switch{position:relative;width:52px;height:30px;flex:0 0 52px;border-radius:999px;border:1px solid rgba(255,226,196,.35);
+  background:rgba(40,20,6,.55);cursor:pointer;transition:.3s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#e9d6bd;transition:.3s;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.switch[aria-checked="true"]{background:linear-gradient(90deg,var(--amber2),var(--amber));border-color:transparent}
+.switch[aria-checked="true"]::after{left:25px;background:#fff}
+.mini-dial{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:4px auto 2px;
+  background:radial-gradient(circle at 35% 30%,#fffdf7,#f3e2c6);color:#3a2110;font-family:Sora;font-weight:700;
+  box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 -6px 12px rgba(160,100,40,.25)}
+
+/* temperatura */
+.dial-wrap{position:relative;width:252px;max-width:100%;margin:16px auto 4px;text-align:center}
+.dial-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.dial-track{fill:none;stroke:rgba(255,230,200,.22);stroke-width:13;stroke-linecap:round}
+.dial-val{fill:none;stroke:url(#dialGrad);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .45s}
+.dial-ball{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fffef9,#f6e7cd 72%);color:#38200e;display:grid;place-content:center;text-align:center;
+  box-shadow:0 24px 44px rgba(0,0,0,.5),inset 0 -12px 24px rgba(170,105,40,.28)}
+.dial-ball .goal{font-size:.8rem;color:#96754c;font-weight:600}
+.dial-ball .temp{font-family:Sora;font-size:2.35rem;font-weight:800;line-height:1.05}
+.dial-lab{position:absolute;font-size:.8rem;color:var(--muted);font-weight:600}
+.pm{display:flex;justify-content:center;gap:64px;margin-top:12px}
+.pm button{width:56px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.6);cursor:pointer;
+  background:linear-gradient(160deg,#fffaf0,#ffe9c9);color:#3a2110;font-size:1.5rem;font-weight:700;font-family:Sora;
+  box-shadow:0 12px 24px rgba(0,0,0,.4);transition:.2s}
+.pm button:hover{transform:translateY(-2px)}
+.pm button:active{transform:scale(.96)}
+.sched{margin-top:22px}
+.sched p{color:var(--muted);font-size:.86rem;margin-bottom:9px}
+.sched .row{display:flex;align-items:center;gap:12px}
+.time-pill{background:rgba(40,20,6,.55);border:1px solid rgba(255,220,180,.25);padding:9px 20px;border-radius:13px;font-weight:700;font-family:Sora}
+</style>
+<style>
+/* ===== Premium Lote A: realismo + transições ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+img.pr-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.22,1,.36,1);z-index:0}
+img.pr-photo.pr-loaded{opacity:1}
+.pr-visual{position:relative!important;overflow:hidden!important;isolation:isolate}
+.pr-visual>svg,.pr-visual>[data-icon]{opacity:0!important}
+.pr-visual .badge,.pr-visual .tag,.pr-visual .off,.pr-visual .fav{position:relative;z-index:2}
+article.card,.card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+@media(hover:hover){article.card:hover,.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -18px rgba(20,16,40,.35)}
+article.card:hover img.pr-photo,.card:hover img.pr-photo{transform:scale(1.07)}}
+.btn,button.add,button.copy{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.btn::after,button.add::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+@media(hover:hover){.btn:hover,button.add:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn:hover::after,button.add:hover::after{transform:translateX(120%)}}
+.btn:active,button:active{transform:scale(.97)}
+header.pr-scrolled,nav.pr-scrolled{box-shadow:0 12px 32px -14px rgba(15,12,35,.35)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+:focus-visible{outline:3px solid #7c5cff;outline-offset:3px;border-radius:6px}
+.pr-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--pr-d,0s)}
+.pr-reveal.pr-in{opacity:1;transform:none}
+.pr-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;will-change:transform;transform:scale(1.08)}
+.pr-trust{max-width:1180px;margin:0 auto;padding:56px 20px 64px;font-family:inherit}
+.pr-trust h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+.pr-trust .pr-sub{opacity:.78;max-width:640px;margin:0 0 28px;line-height:1.6}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pr-box{border:1px solid rgba(120,110,160,.25);border-radius:20px;padding:22px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);transition:transform .4s ease,box-shadow .4s ease}
+@media(hover:hover){.pr-box:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(20,16,40,.35)}}
+.pr-box h3{margin:0 0 8px;font-size:1.02rem}.pr-box p{margin:0;line-height:1.6;opacity:.85;font-size:.95rem}
+.pr-stars{color:#f59e0b;letter-spacing:2px;margin-bottom:10px}
+.pr-who{margin-top:14px;font-weight:700;font-size:.9rem}.pr-who span{display:block;font-weight:400;opacity:.7}
+.pr-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0 0 16px}
+.pr-gallery figure{margin:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.pr-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.pr-gallery figure:hover img{transform:scale(1.07)}}
+.pr-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(10,8,20,.72))}
+.pr-price{font-size:1.7rem;font-weight:800;margin:6px 0}.pr-price small{font-size:.85rem;font-weight:500;opacity:.7}
+@media(max-width:640px){.pr-trust{padding:40px 16px 48px}.pr-box{padding:18px}button,a.btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.pr-reveal{opacity:1;transform:none}.pr-hero-img{transform:none}}
+
+.wrap.hero{position:relative;overflow:hidden}.wrap.hero>*:not(.pr-hero-img){position:relative;z-index:1}</style></head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="room-blur"></div><div class="neon-arc"></div></div>
+<style>
+/* ---------- secções ---------- */
+section{padding:74px 0}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;line-height:1.12;margin:12px 0 12px;letter-spacing:-.015em}
+.sec-head p{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* painel ao vivo */
+.panel{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:stretch}
+.room{border-radius:var(--r);overflow:hidden;position:relative;min-height:460px;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:linear-gradient(180deg,#4a2c14,#2c1808 70%)}
+.room .wall{position:absolute;inset:0;transition:background .5s;
+  background:linear-gradient(180deg,rgba(255,190,120,.14),transparent 55%);
+  background:radial-gradient(560px 380px at 50% 18%,color-mix(in srgb,var(--light) calc(var(--glow)*55%),transparent),transparent 68%),
+             linear-gradient(180deg,rgba(255,190,120,.14),transparent 55%)}
+.room .cool{position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,180,230,.34),rgba(70,120,190,.16));opacity:var(--cool);transition:opacity .6s;pointer-events:none}
+.room svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:auto;display:block}
+.room-tag{position:absolute;left:20px;top:18px;z-index:3;background:rgba(30,16,4,.62);border:1px solid var(--line);
+  backdrop-filter:blur(10px);border-radius:16px;padding:11px 16px}
+.room-tag b{font-family:Sora;display:block;font-size:1rem}
+.room-tag span{font-size:.8rem;color:var(--muted)}
+.room-state{position:absolute;right:20px;top:18px;z-index:3;text-align:right;background:rgba(30,16,4,.62);
+  border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:16px;padding:11px 16px;font-size:.84rem;color:var(--muted)}
+.room-state b{color:var(--gold);font-family:Sora;font-size:1.05rem}
+.controls{background:linear-gradient(165deg,rgba(255,224,186,.13),rgba(90,48,16,.16));border:1px solid var(--line);
+  border-radius:var(--r);padding:26px;backdrop-filter:blur(16px);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.25)}
+.controls h3{font-size:1.15rem;margin-bottom:4px}
+.controls .hint{font-size:.86rem;color:var(--muted);margin-bottom:20px}
+.ctl{margin-bottom:20px}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.ctl-head label{font-weight:700;font-size:.94rem}
+.ctl-head output{font-family:Sora;font-weight:700;color:var(--gold)}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 22px}
+.scene-btn{border:1px solid var(--line);background:rgba(46,24,7,.5);color:var(--ink);border-radius:17px;padding:13px 6px;
+  cursor:pointer;font:600 .84rem Inter;display:grid;justify-items:center;gap:6px;transition:.25s}
+.scene-btn svg{color:var(--amber)}
+.scene-btn:hover{transform:translateY(-2px);background:rgba(90,48,16,.55)}
+.scene-btn.on{background:linear-gradient(150deg,rgba(255,210,122,.34),rgba(255,138,30,.22));border-color:var(--amber);box-shadow:0 12px 26px rgba(255,138,30,.28)}
+.rooms{display:grid;gap:10px}
+.room-row{display:flex;align-items:center;gap:13px;background:rgba(46,24,7,.45);border:1px solid rgba(255,220,180,.16);
+  border-radius:17px;padding:12px 15px;transition:.3s}
+.room-row.off{opacity:.55}
+.room-row .ric{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,214,160,.14);color:var(--gold);flex:0 0 40px}
+.room-row b{font-family:Sora;font-size:.95rem;display:block;line-height:1.2}
+.room-row span{font-size:.79rem;color:var(--muted)}
+.room-row .switch{margin-left:auto}
+
+/* consumo */
+.consume{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:stretch;margin-top:26px}
+.stat-card{background:linear-gradient(165deg,rgba(255,224,186,.13),rgba(90,48,16,.16));border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.stat-card .kicker{margin-bottom:8px;display:block}
+.stat-big{font-family:Sora;font-size:3rem;font-weight:800;line-height:1}
+.stat-big small{font-size:1.05rem;color:var(--muted);font-weight:600}
+.stat-card p{color:var(--muted);font-size:.92rem;margin-top:12px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.stat-grid div{background:rgba(46,24,7,.45);border:1px solid rgba(255,220,180,.16);border-radius:16px;padding:14px}
+.stat-grid b{font-family:Sora;font-size:1.18rem;display:block;color:var(--gold)}
+.stat-grid span{font-size:.79rem;color:var(--muted)}
+.chart-card{background:linear-gradient(165deg,rgba(255,224,186,.11),rgba(90,48,16,.14));border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chart-head h3{font-size:1.12rem}
+.chart-head span{font-size:.82rem;color:var(--dim)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:190px;margin-top:24px;border-bottom:1px solid rgba(255,220,180,.3);padding-bottom:0}
+.bar{flex:1;border-radius:7px 7px 0 0;min-height:4px;position:relative;
+  background:linear-gradient(180deg,var(--gold),var(--amber2));opacity:.92;transition:height .6s cubic-bezier(.22,1,.36,1)}
+.bar.now{box-shadow:0 0 18px rgba(255,160,50,.75);outline:1px solid rgba(255,240,215,.7)}
+.chart-x{display:flex;justify-content:space-between;font-size:.74rem;color:var(--dim);margin-top:9px}
+
+/* funcionalidades */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:linear-gradient(165deg,rgba(255,224,186,.12),rgba(90,48,16,.14));border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;backdrop-filter:blur(14px);transition:transform .35s,box-shadow .35s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.feat .fic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;margin-bottom:17px;color:#3a1e05;
+  background:linear-gradient(145deg,var(--gold),var(--amber2));box-shadow:0 14px 28px rgba(255,138,30,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+.feat h3{font-size:1.12rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.94rem}
+
+/* CTA + rodapé */
+.cta{border-radius:34px;padding:56px 34px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(620px 320px at 50% -10%,rgba(255,170,70,.4),transparent 65%),
+             linear-gradient(160deg,rgba(255,224,186,.16),rgba(90,48,16,.2));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.cta h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:13px}
+.cta p{color:var(--muted);max-width:56ch;margin:0 auto 28px}
+footer{border-top:1px solid rgba(255,205,155,.16);padding:42px 0 48px;margin-top:20px;background:rgba(16,8,3,.55);backdrop-filter:blur(12px)}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.foot p{color:var(--muted);font-size:.92rem;max-width:52ch}
+.foot a{color:var(--gold);font-weight:600;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.demo-tag{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--dim);
+  border:1px dashed rgba(255,205,155,.4);border-radius:999px;padding:6px 13px}
+
+@media (max-width:980px){
+  .panel,.consume{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .nav nav{display:none}
+  .phone.mid{transform:none}
+}
+@media (max-width:760px){
+  .phones-row{flex-direction:column;align-items:center}
+  .phone,.phone.mid{flex:none;width:min(360px,94vw)}
+  .screen{min-height:0}
+  .feats{grid-template-columns:1fr}
+  .scenes{grid-template-columns:repeat(2,1fr)}
+  .room{min-height:340px}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+</style>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="Lar Vivo — início">
+      <span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><circle cx="12" cy="15" r="3.2" fill="#ffd27a" stroke="none"/></svg></span>
+      <span>Lar Vivo<small>Casa Inteligente</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#app">O app</a><a href="#painel">Painel ao vivo</a><a href="#consumo">Consumo</a><a href="#funcoes">Funções</a>
+    </nav>
+    <a class="btn btn-amber" href="https://wa.me/5511989426415?text=Oi%2C%20Rick!%20Quero%20um%20site%2Fapp%20assim%20como%20o%20Lar%20Vivo." target="_blank" rel="noopener">Quero um site/app assim</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO + 3 TELAS ================= -->
+<div class="wrap hero" id="app"><img class="pr-hero-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=80&auto=format&fit=crop" alt="Sala de estar moderna com automação residencial" fetchpriority="high" style="opacity:.28;border-radius:inherit">
+  <span class="eyebrow"><i></i> Conceito de app · vidro âmbar</span>
+  <h1>A sua casa, <span class="grad">acesa do seu jeito.</span></h1>
+  <p class="lead">O Lar Vivo junta luz, temperatura, música e rotinas em três telas de vidro âmbar — e nesta página elas estão vivas: mexa nos controlos e veja o app, o ambiente e o consumo responderem em tempo real.</p>
+  <div class="hero-cta">
+    <a class="btn btn-amber" href="#painel">Experimentar o painel</a>
+    <a class="btn btn-ghost" href="https://rickdigitalestudio.github.io/profissional-rickdutra/" target="_blank" rel="noopener">Ver o portfólio</a>
+  </div>
+  <p class="hero-note">Dados de apresentação — instalação e suporte com equipe própria.</p>
+
+  <div class="phones" id="phones">
+    <div class="phones-row" id="phonesRow">
+
+      <!-- Tela 1 · Luz inteligente -->
+      <article class="phone" aria-label="Tela de luz inteligente do app Lar Vivo">
+        <div class="screen">
+          <div class="s-top">
+            <span class="s-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <div class="chips" role="group" aria-label="Luminária">
+              <button class="chip on" type="button">Luminária 1</button>
+              <button class="chip" type="button" data-demo-chip>Luminária 2</button>
+            </div>
+          </div>
+          <h2 class="s-title">Luz inteligente</h2>
+          <div class="lamp-zone" aria-hidden="true">
+            <div class="cord"></div><div class="shade"></div><div class="lamp-glow" data-lamp-glow></div>
+          </div>
+          <div class="arc-wrap">
+            <svg viewBox="0 0 248 150" aria-hidden="true">
+              <path class="arc-track" d="M14 140 A112 112 0 0 1 234 140"/>
+              <path class="arc-val" id="arcVal" d="M14 140 A112 112 0 0 1 234 140"/>
+              <circle class="arc-dot" id="arcDot" r="9" cx="124" cy="28"/>
+            </svg>
+            <div class="big-num"><span data-bright-num>64</span><sup>%</sup></div>
+            <div class="big-lab">Intensidade</div>
+          </div>
+          <label class="sr" for="brightRange" style="position:absolute;left:-9999px">Intensidade da luz</label>
+          <input type="range" id="brightRange" min="0" max="100" value="64" aria-label="Intensidade da luz em percentagem">
+          <div class="dots" role="group" aria-label="Tom da luz">
+            <button class="dot" type="button" data-color="#ffffff" style="background:#fff" aria-label="Luz branca"></button>
+            <button class="dot" type="button" data-color="#bfe6ef" style="background:#bfe6ef" aria-label="Luz fria azulada"></button>
+            <button class="dot on" type="button" data-color="#ffd27a" style="background:#ffd27a" aria-label="Luz âmbar quente"></button>
+            <button class="dot" type="button" data-color="#ffb3a0" style="background:#ffb3a0" aria-label="Luz rosé"></button>
+            <button class="dot" type="button" data-color="#c4a6ff" style="background:#c4a6ff" aria-label="Luz violeta"></button>
+          </div>
+          <div class="s-nav" aria-hidden="true">
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span>
+            <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tela 2 · Painel da casa -->
+      <article class="phone mid" aria-label="Tela principal do app Lar Vivo">
+        <div class="screen">
+          <div class="s-top">
+            <span class="s-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>
+            <span class="s-icon" style="margin-left:auto" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+            <span class="avatar" aria-hidden="true">LV</span>
+          </div>
+          <h2 class="hello">Olá! Bem-vindo a casa</h2>
+          <p class="hello-sub">Utilizador de apresentação · <span data-room-name>Sala de estar</span></p>
+          <div class="chips" role="group" aria-label="Divisão selecionada" id="roomChips">
+            <button class="chip on" type="button" data-room="sala">Sala</button>
+            <button class="chip" type="button" data-room="cozinha">Cozinha</button>
+            <button class="chip" type="button" data-room="quarto">Quarto</button>
+            <button class="chip" type="button" data-room="escritorio">Escritório</button>
+          </div>
+
+          <div class="card music">
+            <div class="cover-art" aria-hidden="true"></div>
+            <div style="flex:1;min-width:0">
+              <h4>Noite Serena</h4>
+              <p>Playlist de apresentação</p>
+              <div class="progress" aria-hidden="true"><i id="musicBar"></i></div>
+              <div class="music-ctl">
+                <button type="button" aria-label="Faixa anterior"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                <button type="button" id="playBtn" aria-label="Reproduzir ou pausar">
+                  <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+                </button>
+                <button type="button" aria-label="Faixa seguinte"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+                <span class="time" id="musicTime">0:00 / 3:24</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="mini-lamp" aria-hidden="true"><div class="cord"></div><div class="shade"></div><div class="lamp-glow" data-lamp-glow></div></div>
+              <h5>Luz inteligente</h5>
+              <div class="card-row">
+                <span class="small">Intensidade <b data-bright-num>64</b>%</span>
+                <button class="switch" type="button" role="switch" aria-checked="true" data-room-switch="sala" aria-label="Ligar ou desligar a luz da sala"></button>
+              </div>
+            </div>
+            <div class="card light-card">
+              <h5>Despertador</h5>
+              <div class="alarm-time">07:00</div>
+              <div class="card-row">
+                <span class="small" id="alarmState">Dias úteis · ligado</span>
+                <button class="switch" type="button" role="switch" aria-checked="true" id="alarmSwitch" aria-label="Ligar ou desligar o despertador"></button>
+              </div>
+            </div>
+            <div class="card">
+              <span aria-hidden="true" style="color:var(--gold)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+              <h5 style="margin-top:7px">Wi-Fi</h5>
+              <p class="small">Rede LarVivo-5G<br>(apresentação)</p>
+            </div>
+            <div class="card">
+              <div class="card-row" style="margin-top:0">
+                <h5>Clima</h5>
+                <button class="switch" type="button" role="switch" aria-checked="true" id="climateSwitch" aria-label="Ligar ou desligar o clima"></button>
+              </div>
+              <div class="mini-dial"><span><span data-temp-num>24</span>°C</span></div>
+              <p class="small" style="text-align:center" data-climate-state>Meta de conforto</p>
+            </div>
+          </div>
+
+          <div class="s-nav" aria-hidden="true" style="margin-top:14px">
+            <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tela 3 · Temperatura -->
+      <article class="phone" aria-label="Tela de temperatura do app Lar Vivo">
+        <div class="screen">
+          <div class="s-top">
+            <span class="s-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <div class="chips" role="group" aria-label="Divisão do clima">
+              <button class="chip on" type="button">Sala</button>
+              <button class="chip" type="button" data-demo-chip>Quarto</button>
+            </div>
+          </div>
+          <h2 class="s-title">Temperatura da casa</h2>
+          <div class="dial-wrap">
+            <svg viewBox="0 0 252 252" aria-hidden="true">
+              <defs><linearGradient id="dialGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#fff3df"/>
+              </linearGradient></defs>
+              <circle class="dial-track" cx="126" cy="126" r="104" stroke-dasharray="490 653" transform="rotate(135 126 126)"/>
+              <circle class="dial-val" id="dialVal" cx="126" cy="126" r="104" stroke-dasharray="490 653" transform="rotate(135 126 126)"/>
+            </svg>
+            <span class="dial-lab" style="left:2px;bottom:44px">10°C</span>
+            <span class="dial-lab" style="left:34px;top:26px">15°C<br><small>agora</small></span>
+            <span class="dial-lab" style="left:50%;top:-4px;transform:translateX(-50%)">20°C</span>
+            <span class="dial-lab" style="right:0;bottom:44px">30°C</span>
+            <div class="dial-ball">
+              <span class="goal">Meta</span>
+              <span class="temp"><span data-temp-num>24</span>°C</span>
+            </div>
+          </div>
+          <div class="pm">
+            <button type="button" id="tempDown" aria-label="Diminuir a temperatura">−</button>
+            <button type="button" id="tempUp" aria-label="Aumentar a temperatura">+</button>
+          </div>
+          <div class="sched">
+            <p>Programado das:</p>
+            <div class="row">
+              <span class="time-pill">15:00</span><span style="color:var(--muted)">até</span><span class="time-pill">22:00</span>
+            </div>
+          </div>
+          <div class="s-nav" aria-hidden="true">
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z"/></svg></span>
+            <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= PAINEL AO VIVO ================= -->
+<section id="painel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Painel ao vivo · apresentação</span>
+      <h2>Mexa nos controlos.<br>A casa responde.</h2>
+      <p>Sliders, interruptores por divisão e cenas prontas — tudo ligado ao mesmo estado. O ambiente ao lado, as três telas do app e o gráfico de consumo mudam juntos, em tempo real.</p>
+    </div>
+
+    <div class="panel reveal">
+      <!-- ambiente -->
+      <div class="room" aria-label="Ambiente de apresentação que reage à luz e à temperatura">
+        <div class="wall"></div><div class="cool"></div>
+        <div class="room-tag"><b data-room-name>Sala de estar</b><span data-scene-name>Cena personalizada</span></div>
+        <div class="room-state">Luz <b><span data-bright-num>64</span>%</b><br>Meta <b><span data-temp-num>24</span>°C</b></div>
+        <svg class="scene" viewBox="0 0 720 430" aria-hidden="true">
+          <defs>
+            <radialGradient id="lampLight" cx="50%" cy="0%" r="90%">
+              <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="#ffb347" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a3517"/><stop offset="1" stop-color="#241105"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="330" width="720" height="100" fill="url(#floorG)"/>
+          <ellipse id="lightPool" cx="360" cy="352" rx="300" ry="46" fill="url(#lampLight)" opacity=".64"/>
+          <!-- janela -->
+          <g opacity=".9">
+            <rect x="56" y="66" width="150" height="210" rx="14" fill="#16242e" stroke="rgba(255,220,180,.35)" stroke-width="3"/>
+            <path d="M56 140h150M131 66v210" stroke="rgba(255,220,180,.3)" stroke-width="3"/>
+            <circle cx="168" cy="100" r="13" fill="#f4e3bb"/>
+            <path d="M66 252q34-42 66-14t64-8v46H66z" fill="#0e1a22"/>
+          </g>
+          <!-- quadro -->
+          <rect x="512" y="84" width="132" height="96" rx="10" fill="#3a2110" stroke="rgba(255,220,180,.4)" stroke-width="3"/>
+          <circle cx="560" cy="118" r="17" fill="#ffb347"/>
+          <path d="M524 168q30-34 56-12t52-14v38H524z" fill="#7a4a22"/>
+          <!-- luminária pendente -->
+          <path d="M360 0v104" stroke="#120801" stroke-width="4"/>
+          <path d="M292 152a68 52 0 0 1 136 0z" fill="#160b03"/>
+          <ellipse id="bulbGlow" cx="360" cy="156" rx="58" ry="13" fill="#ffd27a" opacity=".9"/>
+          <path id="lightCone" d="M306 158h108l96 190H210z" fill="url(#lampLight)" opacity=".5"/>
+          <!-- sofá -->
+          <g>
+            <rect x="196" y="262" width="328" height="66" rx="26" fill="#4c2c13"/>
+            <rect x="176" y="292" width="368" height="58" rx="24" fill="#5f3717"/>
+            <rect x="176" y="286" width="52" height="76" rx="22" fill="#6d401c"/>
+            <rect x="492" y="286" width="52" height="76" rx="22" fill="#6d401c"/>
+            <rect x="240" y="278" width="104" height="46" rx="16" fill="#7a4a22"/>
+            <rect x="356" y="278" width="104" height="46" rx="16" fill="#7a4a22"/>
+            <rect x="262" y="288" width="46" height="36" rx="11" fill="#ffb347"/>
+            <rect x="404" y="288" width="46" height="36" rx="11" fill="#c96a2c"/>
+          </g>
+          <!-- planta -->
+          <g stroke="#3f6b3a" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M632 348q-4-64-34-92M632 348q2-72 26-104M632 348q-16-52-48-66M632 348q18-46 46-56"/>
+          </g>
+          <path d="M606 348h54l-7 56h-40z" fill="#8a4f22"/>
+          <!-- tapete -->
+          <ellipse cx="360" cy="398" rx="238" ry="24" fill="rgba(255,190,120,.13)"/>
+        </svg>
+      </div>
+
+      <!-- controlos -->
+      <div class="controls">
+        <h3>Controlos da casa</h3>
+        <p class="hint">Estado partilhado com as telas do app acima. Valores de apresentação.</p>
+
+        <div class="ctl">
+          <div class="ctl-head"><label for="brightRange2">Intensidade da luz</label><output><span data-bright-num>64</span>%</output></div>
+          <input type="range" id="brightRange2" min="0" max="100" value="64" aria-label="Intensidade da luz em percentagem (painel)">
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="tempRange">Temperatura alvo</label><output><span data-temp-num>24</span>°C</output></div>
+          <input type="range" id="tempRange" min="16" max="30" step="1" value="24" aria-label="Temperatura alvo em graus Celsius">
+        </div>
+
+        <div class="ctl-head"><label>Cenas rápidas</label></div>
+        <div class="scenes" role="group" aria-label="Cenas da casa">
+          <button class="scene-btn" type="button" data-scene="cinema">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M9 21h6"/></svg>Cinema</button>
+          <button class="scene-btn" type="button" data-scene="leitura">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg>Leitura</button>
+          <button class="scene-btn" type="button" data-scene="dormir">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Dormir</button>
+          <button class="scene-btn" type="button" data-scene="bomdia">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>Bom dia</button>
+        </div>
+
+        <div class="ctl-head"><label>Luzes por divisão</label></div>
+        <div class="rooms" id="roomRows"></div>
+      </div>
+    </div>
+
+    <!-- consumo -->
+    <div class="consume reveal" id="consumo">
+      <div class="stat-card">
+        <span class="kicker">Consumo estimado · demo</span>
+        <div class="stat-big"><span id="wattsNow">0</span> <small>W agora</small></div>
+        <p>Estimativa calculada a partir do estado atual do painel: luzes ligadas, intensidade e esforço do clima. É uma simulação para mostrar a interface — não é uma medição real.</p>
+        <div class="stat-grid">
+          <div><b><span id="kwhDay">0,0</span> kWh</b><span>Projeção do dia (demo)</span></div>
+          <div><b><span id="roomsOn">0</span> de 4</b><span>Divisões com luz ligada</span></div>
+          <div><b><span id="lightW">0</span> W</b><span>Iluminação (demo)</span></div>
+          <div><b><span id="climateW">0</span> W</b><span>Clima (demo)</span></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Perfil do dia</h3>
+          <span>Curva de apresentação · reage ao painel</span>
+        </div>
+        <div class="bars" id="bars" role="img" aria-label="Gráfico de barras do consumo estimado ao longo do dia, dados de apresentação"></div>
+        <div class="chart-x"><span>00h</span><span>04h</span><span>08h</span><span>12h</span><span>16h</span><span>20h</span><span>23h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUNÇÕES ================= -->
+<section id="funcoes" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">O que o conceito mostra</span>
+      <h2>Três telas, uma casa inteira</h2>
+      <p>Composição fiel à referência em vidro âmbar — marca, textos e dados próprios, criados para este conceito.</p>
+    </div>
+    <div class="feats">
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z"/></svg></div>
+        <h3>Luz com arco e tom</h3>
+        <p>Intensidade num arco luminoso, cinco tons de luz e brilho que atravessa a página inteira — do telemóvel ao ambiente da sala.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></div>
+        <h3>Painel da casa</h3>
+        <p>Divisões, música, despertador, Wi-Fi e clima em cartões de vidro — cada interruptor funciona e está sincronizado com o painel ao vivo.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Clima com meta clara</h3>
+        <p>Mostrador circular com a temperatura alvo em destaque, botões grandes de +/− e horário programado — leitura imediata, sem menus escondidos.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 4.6L19 8.4l-3.5 3.4.8 4.9L12 14.4l-4.3 2.3.8-4.9L5 8.4l4.8-.8z"/></svg></div>
+        <h3>Cenas num toque</h3>
+        <p>Cinema, Leitura, Dormir e Bom dia aplicam luz, divisões, temperatura e despertador de uma só vez — experimente no painel acima.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h3>Consumo visível</h3>
+        <p>Estimativa ao vivo e perfil do dia que reagem a cada ajuste, para a pessoa perceber o custo de cada cena antes de a guardar.</p>
+      </article>
+      <article class="feat reveal">
+        <div class="fic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3>Pronto para virar produto</h3>
+        <p>Funciona em qualquer tela, com movimento subtil e respeito por quem prefere menos animação. Pronto para instalar na sua casa, sem obra.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Quer um site ou app assim para o seu negócio?</h2>
+      <p>O Estúdio Rick Digital transforma ideias em páginas interativas que vendem — do briefing ao site no ar, com prazo por escrito.</p>
+      <a class="btn btn-amber" href="https://wa.me/5511989426415?text=Oi%2C%20Rick!%20Quero%20um%20site%2Fapp%20assim%20como%20o%20Lar%20Vivo." target="_blank" rel="noopener">Quero um site/app assim</a>
+      <p style="margin:18px auto 0;font-size:.9rem">WhatsApp (11) 98942-6415 · <a href="https://rickdigitalestudio.github.io/profissional-rickdutra/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">ver portfólio</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="pr-trust" aria-label="Ambientes e planos"><h2>Sua casa inteira, num toque</h2><p class="pr-sub">Instalação profissional em um dia, sem obra e sem trocar a fiação: luz, clima, música e segurança conversando no mesmo app.</p><div class="pr-gallery"><figure><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80&auto=format&fit=crop" alt="Sala de estar com iluminação inteligente" loading="lazy"><figcaption>Sala de estar · cenas de luz</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=900&q=80&auto=format&fit=crop" alt="Cozinha moderna conectada" loading="lazy"><figcaption>Cozinha · eletros conectados</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80&auto=format&fit=crop" alt="Quarto com clima e luz programados" loading="lazy"><figcaption>Quarto · clima programado</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=900&q=80&auto=format&fit=crop" alt="Assistente de voz em ambiente doméstico" loading="lazy"><figcaption>Comando de voz em português</figcaption></figure></div><div class="pr-grid"><div class="pr-box"><h3>Essencial</h3><div class="pr-price">R$ 1.490 <small>instalação inclusa</small></div><p>Até 6 pontos de luz inteligente, 1 assistente de voz e app para toda a família.</p></div><div class="pr-box"><h3>Conforto</h3><div class="pr-price">R$ 3.290 <small>ou 12x de R$ 274</small></div><p>Luz da casa toda, termostato inteligente, fechadura digital e cenas automáticas.</p></div><div class="pr-box"><h3>Premium</h3><div class="pr-price">R$ 6.990 <small>projeto sob medida</small></div><p>Automação completa com som ambiente, cortinas motorizadas e monitoramento 24h.</p></div></div><div class="pr-grid" style="margin-top:16px"><div class="pr-box"><h3>📍 Atendemos</h3><p>Grande São Paulo e Campinas, seg a sáb, 8h às 20h. Visita técnica gratuita para orçamento.</p></div><div class="pr-box"><h3>🛡️ Garantia</h3><p>2 anos de garantia em equipamentos e instalação, com suporte remoto no mesmo dia útil.</p></div><div class="pr-box"><h3>💳 Pagamento</h3><p>Pix com 5% de desconto ou cartão em até 12x sem juros, só após a instalação aprovada.</p></div></div><div class="pr-grid" style="margin-top:16px"><div class="pr-box"><div class="pr-stars">★★★★★</div><p>“A cena ‘Cinema’ apaga a luz, fecha a cortina e liga o som. Meus filhos acham que é mágica.”</p><div class="pr-who">Marcos Vinícius<span>Santana — São Paulo/SP</span></div></div><div class="pr-box"><div class="pr-stars">★★★★★</div><p>“Instalação em uma tarde, sem poeira. A conta de luz caiu porque nada fica ligado à toa.”</p><div class="pr-who">Débora Martins<span>Campinas — SP</span></div></div><div class="pr-box"><div class="pr-stars">★★★★★</div><p>“Controlo a casa da minha mãe pelo app e recebo alerta se algo sai do normal. Tranquilidade total.”</p><div class="pr-who">Felipe Cardoso<span>Osasco — SP</span></div></div></div></section>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#" style="margin-bottom:12px">
+        <span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><circle cx="12" cy="15" r="3.2" fill="#ffd27a" stroke="none"/></svg></span>
+        <span>Lar Vivo<small>Casa Inteligente</small></span>
+      </a>
+      <p>Projeto de portfólio criado pelo Estúdio Rick Digital — Sites que Vendem. Automação residencial com projeto, instalação e garantia; instalação e suporte com equipe própria.</p>
+      <span class="demo-tag">Projeto de portfólio do Estúdio Rick Digital</span>
+    </div>
+    <p>
+      Portfólio: <a href="https://rickdigitalestudio.github.io/profissional-rickdutra/" target="_blank" rel="noopener">rickdigitalestudio.github.io/profissional-rickdutra</a><br>
+      WhatsApp: <a href="https://wa.me/5511989426415" target="_blank" rel="noopener">(11) 98942-6415</a>
+    </p>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- estado único (app + painel + ambiente + consumo) ---------- */
+var ROOMS = {
+  sala:       {name:"Sala de estar", watts:42, on:true},
+  cozinha:    {name:"Cozinha",       watts:30, on:true},
+  quarto:     {name:"Quarto",        watts:24, on:false},
+  escritorio: {name:"Escritório",    watts:28, on:true}
+};
+var state = {
+  brightness:64, color:"#ffd27a", temp:24,
+  climate:true, alarm:true, room:"sala", scene:null
+};
+var SCENES = {
+  cinema:  {label:"Cena Cinema",  brightness:16, color:"#ffb3a0", temp:22, climate:true,  alarm:null,
+            rooms:{sala:true,  cozinha:false, quarto:false, escritorio:false}},
+  leitura: {label:"Cena Leitura", brightness:78, color:"#ffd27a", temp:23, climate:true,  alarm:null,
+            rooms:{sala:true,  cozinha:false, quarto:false, escritorio:true}},
+  dormir:  {label:"Cena Dormir",  brightness:6,  color:"#ffb3a0", temp:21, climate:true,  alarm:true,
+            rooms:{sala:false, cozinha:false, quarto:true,  escritorio:false}},
+  bomdia:  {label:"Cena Bom dia", brightness:92, color:"#ffffff", temp:24, climate:true,  alarm:false,
+            rooms:{sala:true,  cozinha:true,  quarto:true,  escritorio:true}}
+};
+var $  = function(s,c){return (c||document).querySelector(s)};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* linhas de divisões no painel */
+var roomRows = $("#roomRows");
+Object.keys(ROOMS).forEach(function(key){
+  var r = ROOMS[key];
+  var row = document.createElement("div");
+  row.className = "room-row"; row.dataset.row = key;
+  row.innerHTML =
+    '<span class="ric" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2a6 6 0 0 1 4-10z"/></svg></span>' +
+    '<span><b>'+r.name+'</b><span data-room-w></span></span>' +
+    '<button class="switch" type="button" role="switch" data-room-switch="'+key+'" aria-label="Ligar ou desligar a luz de '+r.name+'"></button>';
+  roomRows.appendChild(row);
+});
+
+/* gráfico de consumo (24 barras) */
+var barsEl = $("#bars"), barEls = [];
+var PROFILE = [.32,.26,.22,.2,.22,.3,.55,.78,.66,.5,.44,.48,.58,.52,.46,.5,.62,.8,.95,1,.92,.74,.55,.4];
+var nowHour = new Date().getHours();
+PROFILE.forEach(function(_,h){
+  var b = document.createElement("div");
+  b.className = "bar" + (h===nowHour ? " now" : "");
+  b.title = h+"h";
+  barsEl.appendChild(b); barEls.push(b);
+});
+
+var arcVal = $("#arcVal"), arcDot = $("#arcDot");
+var ARC_LEN = Math.PI*112; /* semicírculo r=112 */
+arcVal.style.strokeDasharray = ARC_LEN;
+var dialVal = $("#dialVal");
+var DIAL_LEN = 490; /* arco de 270° r=104 */
+
+function fmt(n){ return n.toLocaleString("pt-BR"); }
+
+function render(){
+  var b = state.brightness, t = state.temp;
+  var salaOn = ROOMS.sala.on;
+  var effective = salaOn ? b : 0;
+
+  /* variáveis visuais globais */
+  document.documentElement.style.setProperty("--light", state.color);
+  document.documentElement.style.setProperty("--glow", (effective/100).toFixed(2));
+  /* frio visual quando a meta é baixa e o clima está ligado */
+  var cool = state.climate ? Math.max(0, Math.min(.55, (23-t)*.11)) : 0;
+  document.documentElement.style.setProperty("--cool", cool.toFixed(2));
+
+  /* números sincronizados */
+  $$("[data-bright-num]").forEach(function(el){ el.textContent = b; });
+  $$("[data-temp-num]").forEach(function(el){ el.textContent = t; });
+  $$("[data-room-name]").forEach(function(el){ el.textContent = ROOMS[state.room].name; });
+  $("[data-scene-name]").textContent = state.scene ? SCENES[state.scene].label : "Cena personalizada";
+
+  /* sliders */
+  $("#brightRange").value = b; $("#brightRange2").value = b; $("#tempRange").value = t;
+
+  /* arco da tela 1 */
+  arcVal.style.strokeDashoffset = ARC_LEN*(1-b/100);
+  var ang = Math.PI*(1-b/100);
+  arcDot.setAttribute("cx", (124+112*Math.cos(ang)).toFixed(1));
+  arcDot.setAttribute("cy", (140-112*Math.sin(ang)).toFixed(1));
+
+  /* mostrador da tela 3 (16–30°C) */
+  var frac = (t-16)/(30-16);
+  dialVal.style.strokeDashoffset = DIAL_LEN*(1-frac);
+
+  /* tons de luz */
+  $$(".dot").forEach(function(d){ d.classList.toggle("on", d.dataset.color===state.color); });
+
+  /* divisões: interruptores (app + painel) e linhas */
+  $$("[data-room-switch]").forEach(function(sw){
+    sw.setAttribute("aria-checked", ROOMS[sw.dataset.roomSwitch].on ? "true" : "false");
+  });
+  $$(".room-row").forEach(function(row){
+    var r = ROOMS[row.dataset.row];
+    row.classList.toggle("off", !r.on);
+    row.querySelector("[data-room-w]").textContent =
+      r.on ? Math.round(r.watts*b/100)+" W estimados (demo)" : "Desligada";
+  });
+  $$("#roomChips .chip").forEach(function(c){ c.classList.toggle("on", c.dataset.room===state.room); });
+
+  /* despertador + clima */
+  $("#alarmSwitch").setAttribute("aria-checked", state.alarm ? "true" : "false");
+  $("#alarmState").textContent = state.alarm ? "Dias úteis · ligado" : "Desligado";
+  $("#climateSwitch").setAttribute("aria-checked", state.climate ? "true" : "false");
+  $("[data-climate-state]").textContent = state.climate ? "Meta de conforto" : "Clima desligado";
+
+  /* cenas */
+  $$(".scene-btn").forEach(function(btn){ btn.classList.toggle("on", btn.dataset.scene===state.scene); });
+
+  /* ambiente da sala */
+  var glow = effective/100;
+  $("#lightCone").setAttribute("opacity", (glow*.75).toFixed(2));
+  $("#lightPool").setAttribute("opacity", (glow*.95).toFixed(2));
+  $("#bulbGlow").setAttribute("opacity", salaOn ? (0.25+glow*.75).toFixed(2) : "0.06");
+  $("#bulbGlow").setAttribute("fill", state.color);
+
+  /* consumo estimado (apresentação) */
+  var lightW = 0, onCount = 0;
+  Object.keys(ROOMS).forEach(function(k){
+    if(ROOMS[k].on){ onCount++; lightW += ROOMS[k].watts*b/100; }
+  });
+  var climateW = state.climate ? 180 + Math.abs(t-23)*140 : 0;
+  var total = Math.round(lightW + climateW);
+  $("#wattsNow").textContent = fmt(total);
+  $("#lightW").textContent = fmt(Math.round(lightW));
+  $("#climateW").textContent = fmt(Math.round(climateW));
+  $("#roomsOn").textContent = onCount;
+  /* projeção do dia: perfil horário escalado pela carga atual face a uma referência demo */
+  var loadFactor = Math.max(.08, Math.min(1.6, total/620));
+  var kwh = PROFILE.reduce(function(s,p){ return s + p*loadFactor*.62; }, 0);
+  $("#kwhDay").textContent = kwh.toFixed(1).replace(".",",");
+  barEls.forEach(function(bar,h){
+    var v = PROFILE[h]*loadFactor;
+    bar.style.height = Math.max(3, Math.min(100, v*100))+"%";
+  });
+}
+
+function manual(){ state.scene = null; }
+
+/* ---------- eventos ---------- */
+function setBrightness(v){ state.brightness = Math.max(0,Math.min(100,+v)); manual(); render(); }
+$("#brightRange").addEventListener("input", function(){ setBrightness(this.value); });
+$("#brightRange2").addEventListener("input", function(){ setBrightness(this.value); });
+$("#tempRange").addEventListener("input", function(){
+  state.temp = +this.value; state.climate = true; manual(); render();
+});
+$$(".dot").forEach(function(d){
+  d.addEventListener("click", function(){ state.color = d.dataset.color; manual(); render(); });
+});
+document.addEventListener("click", function(e){
+  var sw = e.target.closest ? e.target.closest("[data-room-switch]") : null;
+  if(sw){
+    var k = sw.dataset.roomSwitch;
+    ROOMS[k].on = !ROOMS[k].on; manual(); render(); return;
+  }
+  var chip = e.target.closest ? e.target.closest("#roomChips .chip") : null;
+  if(chip){ state.room = chip.dataset.room; render(); }
+});
+$$("[data-demo-chip]").forEach(function(c){
+  c.addEventListener("click", function(){
+    var group = c.parentElement;
+    $$(".chip", group).forEach(function(x){ x.classList.toggle("on", x===c); });
+  });
+});
+$("#tempUp").addEventListener("click", function(){
+  state.temp = Math.min(30, state.temp+1); state.climate = true; manual(); render();
+});
+$("#tempDown").addEventListener("click", function(){
+  state.temp = Math.max(16, state.temp-1); state.climate = true; manual(); render();
+});
+$("#alarmSwitch").addEventListener("click", function(){ state.alarm = !state.alarm; render(); });
+$("#climateSwitch").addEventListener("click", function(){ state.climate = !state.climate; manual(); render(); });
+
+$$(".scene-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var key = btn.dataset.scene, s = SCENES[key];
+    state.brightness = s.brightness; state.color = s.color; state.temp = s.temp;
+    state.climate = s.climate;
+    if(s.alarm !== null) state.alarm = s.alarm;
+    Object.keys(s.rooms).forEach(function(k){ ROOMS[k].on = s.rooms[k]; });
+    state.scene = key;
+    render();
+  });
+});
+
+/* música de apresentação (progresso simulado, sem áudio) */
+var playing = false, elapsed = 0, DUR = 204, timer = null;
+function musicUI(){
+  var m = Math.floor(elapsed/60), s = elapsed%60;
+  $("#musicTime").textContent = m+":"+(s<10?"0":"")+s+" / 3:24";
+  $("#musicBar").style.width = (elapsed/DUR*100)+"%";
+  $("#playIcon").innerHTML = playing
+    ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
+    : '<path d="M7 4l13 8-13 8z"/>';
+}
+$("#playBtn").addEventListener("click", function(){
+  playing = !playing;
+  if(playing){
+    timer = setInterval(function(){
+      elapsed = elapsed >= DUR ? 0 : elapsed+1; musicUI();
+    }, 1000);
+  } else { clearInterval(timer); }
+  musicUI();
+});
+
+/* tilt 3D subtil nos telemóveis */
+var phones = $("#phones"), row = $("#phonesRow");
+if(!reduced && window.matchMedia("(pointer:fine)").matches){
+  phones.addEventListener("pointermove", function(e){
+    var r = phones.getBoundingClientRect();
+    var x = (e.clientX-r.left)/r.width - .5;
+    var y = (e.clientY-r.top)/r.height - .5;
+    row.style.transform = "rotateY("+(x*7).toFixed(2)+"deg) rotateX("+(-y*5).toFixed(2)+"deg)";
+  });
+  phones.addEventListener("pointerleave", function(){
+    row.style.transition = "transform .7s cubic-bezier(.22,1,.36,1)";
+    row.style.transform = "";
+    setTimeout(function(){ row.style.transition = ""; }, 720);
+  });
+}
+
+/* reveal ao rolar */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+},{threshold:.12}) : null;
+$$(".reveal").forEach(function(el){
+  if(io && !reduced) io.observe(el); else el.classList.add("in");
+});
+
+render(); musicUI();
+})();
+</script>
+
+<script>
+/* Premium Lote A — fotos reais, reveal com stagger, header e parallax */
+(function(){
+"use strict";
+var PHOTOS=[], HERO=null;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pick(name){name=(name||"").toLowerCase();for(var i=0;i<PHOTOS.length;i++){if(name.indexOf(PHOTOS[i][0])>-1)return PHOTOS[i][1];}return null;}
+function enhance(root){
+  (root||document).querySelectorAll("article.card, .card, .prop, #grid article").forEach(function(card){
+    if(card.dataset.prDone)return;
+    var h=card.querySelector("h3,h2"); if(!h)return;
+    var src=pick(h.textContent); if(!src)return;
+    var vis=card.querySelector(".card-visual,.thumb,.art,.visual,.media,.prop-art,.photo")||card.querySelector("div");
+    if(!vis||vis===card)return;
+    card.dataset.prDone="1"; vis.classList.add("pr-visual");
+    if(!vis.style.minHeight && vis.offsetHeight<60) vis.style.minHeight="190px";
+    var img=document.createElement("img");
+    img.className="pr-photo"; img.src=src; img.alt=h.textContent.trim(); img.loading="lazy"; img.decoding="async";
+    img.onload=function(){img.classList.add("pr-loaded");};
+    img.onerror=function(){img.remove();vis.classList.remove("pr-visual");};
+    vis.insertBefore(img,vis.firstChild);
+  });
+}
+enhance(document);
+new MutationObserver(function(m){m.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1)enhance(n.parentNode||document);});});})
+  .observe(document.body,{childList:true,subtree:true});
+/* reveal com stagger */
+var io=("IntersectionObserver" in window)&&!reduced?new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("pr-in");io.unobserve(e.target);}});
+},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+document.querySelectorAll("section, .pr-box, .pr-gallery figure").forEach(function(el,i){
+  if(el.classList.contains("reveal")||el.closest(".hero"))return;
+  el.classList.add("pr-reveal"); el.style.setProperty("--pr-d",((i%4)*0.08)+"s");
+  if(io)io.observe(el); else el.classList.add("pr-in");
+});
+/* header ao rolar + parallax leve do hero */
+var head=document.querySelector("header,nav"), heroImg=document.querySelector(".pr-hero-img"), ticking=false;
+function onScroll(){
+  if(head)head.classList.toggle("pr-scrolled",scrollY>24);
+  if(heroImg&&!reduced&&scrollY<900)heroImg.style.transform="scale(1.08) translateY("+(scrollY*0.12)+"px)";
+  ticking=false;
+}
+addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+
+})();
+</script>
+</body>
+</html>

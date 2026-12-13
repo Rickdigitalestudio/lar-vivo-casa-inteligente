@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Lar Vivo — Casa Inteligente">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1507"/><stop offset=".55" stop-color="#1a0d04"/><stop offset="1" stop-color="#120801"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff9a2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5426"/><stop offset=".5" stop-color="#54300f"/><stop offset="1" stop-color="#2e1907"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a1e"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe3ae" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffcd9b" opacity=".22"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <ellipse cx="930" cy="120" rx="430" ry="300" fill="url(#halo)"/>
+  <path d="M1210 -40 A 430 430 0 0 0 1010 640" fill="none" stroke="#ff9628" stroke-width="9" opacity=".8"/>
+  <path d="M1210 -40 A 430 430 0 0 0 1010 640" fill="none" stroke="#ffb347" stroke-width="22" opacity=".22"/>
+
+  <!-- texto -->
+  <g font-family="Sora, Inter, Arial, sans-serif">
+    <rect x="72" y="118" width="46" height="46" rx="14" fill="#3a2110" stroke="#ffcd9b" stroke-opacity=".45"/>
+    <path d="M82 142 95 130l13 12" fill="none" stroke="#ffd27a" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="95" cy="148" r="4.6" fill="#ffd27a"/>
+    <text x="134" y="140" font-size="21" font-weight="700" fill="#fff7ec">Lar Vivo</text>
+    <text x="134" y="162" font-size="12.5" font-weight="600" letter-spacing="3.5" fill="#c9a582">CASA INTELIGENTE</text>
+
+    <text x="72" y="268" font-size="64" font-weight="800" fill="#fff7ec">A sua casa,</text>
+    <text x="72" y="340" font-size="64" font-weight="800" fill="url(#amber)">acesa do seu jeito.</text>
+    <text x="72" y="392" font-size="21" fill="#e8cdb2">Luz, temperatura, cenas e consumo</text>
+    <text x="72" y="422" font-size="21" fill="#e8cdb2">num painel interativo em vidro âmbar.</text>
+
+    <rect x="72" y="462" width="196" height="42" rx="21" fill="none" stroke="#ffcd9b" stroke-opacity=".5"/>
+    <text x="170" y="489" font-size="15" font-weight="700" letter-spacing="2" fill="#ffd27a" text-anchor="middle">APP · CONCEITO</text>
+    <text x="72" y="566" font-size="16" fill="#c9a582">Estúdio Rick Digital — Sites que Vendem</text>
+  </g>
+
+  <!-- telemóvel 1 · luz -->
+  <g transform="translate(612 128) rotate(-4 84 210)">
+    <rect width="168" height="420" rx="34" fill="url(#glass)" stroke="#ffdcb4" stroke-opacity=".55" stroke-width="1.6"/>
+    <rect x="10" y="10" width="148" height="400" rx="27" fill="#3c2210" opacity=".55"/>
+    <text x="84" y="58" font-family="Sora, Arial, sans-serif" font-size="16" font-weight="600" fill="#fff7ec" text-anchor="middle">Luz inteligente</text>
+    <path d="M84 74v44" stroke="#120801" stroke-width="3"/>
+    <path d="M48 138a36 27 0 0 1 72 0z" fill="#160b03"/>
+    <ellipse cx="84" cy="158" rx="58" ry="30" fill="url(#lampGlow)"/>
+    <path d="M26 268 A62 62 0 0 1 142 268" fill="none" stroke="#ffe6c8" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M26 268 A62 62 0 0 1 128 222" fill="none" stroke="#fff3df" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="128" cy="222" r="7" fill="#ffffff"/>
+    <text x="84" y="262" font-family="Sora, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff7ec" text-anchor="middle">64%</text>
+    <text x="84" y="284" font-family="Inter, Arial, sans-serif" font-size="12" fill="#e8cdb2" text-anchor="middle">Intensidade</text>
+    <circle cx="38" cy="322" r="7" fill="#ffffff"/><circle cx="61" cy="322" r="7" fill="#bfe6ef"/>
+    <circle cx="84" cy="322" r="9" fill="#ffd27a" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="107" cy="322" r="7" fill="#ffb3a0"/><circle cx="130" cy="322" r="7" fill="#c4a6ff"/>
+    <rect x="22" y="356" width="124" height="40" rx="17" fill="#2e1907" opacity=".65"/>
+    <circle cx="84" cy="376" r="11" fill="#ffd27a" opacity=".3"/>
+    <circle cx="84" cy="376" r="4.5" fill="#ffd27a"/>
+  </g>
+
+  <!-- telemóvel 2 · painel -->
+  <g transform="translate(792 84)">
+    <rect width="184" height="462" rx="37" fill="url(#glass)" stroke="#ffdcb4" stroke-opacity=".7" stroke-width="1.8"/>
+    <rect x="11" y="11" width="162" height="440" rx="29" fill="#3c2210" opacity=".5"/>
+    <circle cx="146" cy="44" r="15" fill="url(#amber)"/>
+    <text x="146" y="50" font-family="Sora, Arial, sans-serif" font-size="12" font-weight="800" fill="#3a1e05" text-anchor="middle">LV</text>
+    <text x="26" y="82" font-family="Sora, Arial, sans-serif" font-size="19" font-weight="600" fill="#fff7ec">Olá! Bem-vindo</text>
+    <text x="26" y="104" font-family="Inter, Arial, sans-serif" font-size="12" fill="#e8cdb2">a casa · demonstração</text>
+    <rect x="26" y="122" width="58" height="28" rx="14" fill="#fff3df"/>
+    <text x="55" y="141" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#3a1e05" text-anchor="middle">Sala</text>
+    <rect x="92" y="122" width="66" height="28" rx="14" fill="#2e1907" opacity=".6"/>
+    <text x="125" y="141" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#e8cdb2" text-anchor="middle">Cozinha</text>
+    <rect x="26" y="166" width="132" height="66" rx="18" fill="#ffe2c4" opacity=".16" stroke="#ffe2c4" stroke-opacity=".3"/>
+    <rect x="38" y="178" width="42" height="42" rx="11" fill="#17303e"/>
+    <circle cx="68" cy="188" r="6" fill="#ffd27a"/>
+    <text x="90" y="196" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff7ec">Noite Serena</text>
+    <rect x="90" y="206" width="56" height="4" rx="2" fill="#ffe6c8" opacity=".35"/>
+    <rect x="90" y="206" width="34" height="4" rx="2" fill="#fff3df"/>
+    <rect x="26" y="246" width="62" height="92" rx="18" fill="#ffe2c4" opacity=".16" stroke="#ffe2c4" stroke-opacity=".3"/>
+    <path d="M57 258v20" stroke="#120801" stroke-width="2.6"/>
+    <path d="M38 292a19 14 0 0 1 38 0z" fill="#160b03"/>
+    <ellipse cx="57" cy="302" rx="24" ry="11" fill="url(#lampGlow)"/>
+    <rect x="40" y="316" width="34" height="16" rx="8" fill="#ff8a1e"/>
+    <circle cx="66" cy="324" r="6" fill="#ffffff"/>
+    <rect x="96" y="246" width="62" height="92" rx="18" fill="#fff8ec"/>
+    <text x="106" y="272" font-family="Sora, Arial, sans-serif" font-size="11" font-weight="600" fill="#3a2110">Despertador</text>
+    <text x="106" y="298" font-family="Sora, Arial, sans-serif" font-size="19" font-weight="700" fill="#3a2110">07:00</text>
+    <rect x="106" y="312" width="34" height="16" rx="8" fill="#ff8a1e"/>
+    <circle cx="132" cy="320" r="6" fill="#ffffff"/>
+    <rect x="26" y="352" width="62" height="62" rx="18" fill="#ffe2c4" opacity=".16" stroke="#ffe2c4" stroke-opacity=".3"/>
+    <text x="57" y="390" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff7ec" text-anchor="middle">Wi-Fi</text>
+    <rect x="96" y="352" width="62" height="62" rx="18" fill="#ffe2c4" opacity=".16" stroke="#ffe2c4" stroke-opacity=".3"/>
+    <circle cx="127" cy="383" r="21" fill="#fff3df"/>
+    <text x="127" y="389" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="700" fill="#3a2110" text-anchor="middle">24°</text>
+  </g>
+
+  <!-- telemóvel 3 · temperatura -->
+  <g transform="translate(988 128) rotate(4 84 210)">
+    <rect width="168" height="420" rx="34" fill="url(#glass)" stroke="#ffdcb4" stroke-opacity=".55" stroke-width="1.6"/>
+    <rect x="10" y="10" width="148" height="400" rx="27" fill="#3c2210" opacity=".55"/>
+    <text x="84" y="58" font-family="Sora, Arial, sans-serif" font-size="15" font-weight="600" fill="#fff7ec" text-anchor="middle">Temperatura</text>
+    <circle cx="84" cy="168" r="62" fill="none" stroke="#ffe6c8" stroke-opacity=".25" stroke-width="9"
+            stroke-dasharray="292 390" transform="rotate(135 84 168)" stroke-linecap="round"/>
+    <circle cx="84" cy="168" r="62" fill="none" stroke="url(#amber)" stroke-width="9"
+            stroke-dasharray="167 390" transform="rotate(135 84 168)" stroke-linecap="round"/>
+    <circle cx="84" cy="168" r="46" fill="#fff8ec"/>
+    <text x="84" y="160" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#96754c" text-anchor="middle">Meta</text>
+    <text x="84" y="188" font-family="Sora, Arial, sans-serif" font-size="27" font-weight="800" fill="#38200e" text-anchor="middle">24°C</text>
+    <rect x="30" y="258" width="44" height="38" rx="13" fill="#fff8ec"/>
+    <text x="52" y="285" font-family="Sora, Arial, sans-serif" font-size="20" font-weight="700" fill="#3a2110" text-anchor="middle">−</text>
+    <rect x="94" y="258" width="44" height="38" rx="13" fill="#fff8ec"/>
+    <text x="116" y="285" font-family="Sora, Arial, sans-serif" font-size="20" font-weight="700" fill="#3a2110" text-anchor="middle">+</text>
+    <rect x="26" y="322" width="52" height="30" rx="10" fill="#2e1907" opacity=".65"/>
+    <text x="52" y="342" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff7ec" text-anchor="middle">15:00</text>
+    <rect x="90" y="322" width="52" height="30" rx="10" fill="#2e1907" opacity=".65"/>
+    <text x="116" y="342" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff7ec" text-anchor="middle">22:00</text>
+  </g>
+</svg>
