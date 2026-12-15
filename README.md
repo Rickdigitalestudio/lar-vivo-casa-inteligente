@@ -1,12 +1,23 @@
-# Lar Vivo — Casa Inteligente
+# Lar Vivo Casa Inteligente — Site 3D 360° com scroll
 
-Conceito de app de casa inteligente em vidro âmbar, com painel interativo ao vivo:
-luz, temperatura, cenas (Cinema, Leitura, Dormir, Bom dia), interruptores por
-divisão e gráfico de consumo de demonstração que reagem em tempo real.
+Site 3D 360° de casa inteligente, com painel ao vivo de luzes e temperatura, cenas, funções, galeria e planos.
 
-- Página única e autocontida: `index.html` (CSS + JS inline, sem imagens externas)
-- Capa/OG: `cover.svg` (1200×630)
-- Marca, textos e dados próprios — conceito/modelo de demonstração, sem aparelhos reais ligados
+🔗 **Ao vivo:** https://rickdigitalestudio.github.io/lar-vivo-casa-inteligente/
 
-Criado pelo **Estúdio Rick Digital — Sites que Vendem**.
-Portfólio: https://rickdigitalestudio.github.io/profissional-rickdutra/ · WhatsApp (11) 98942-6415
+## Experiência 3D
+
+- Diorama low-poly em corte (Three.js/WebGL) em tela cheia atrás do conteúdo
+- Câmera guiada pelo scroll: cada seção tem seu ângulo, rolando para cima reverte
+- Arraste para girar 360° com inércia · role para explorar
+- Hotspots numerados, pontinhos de navegação, barra de progresso e Tour 3D
+- Painéis bem opacos e legíveis no celular (mobile-first)
+- Conteúdo, preços e contatos reais do site original preservados
+
+## Tecnologia
+
+HTML, CSS e JavaScript em arquivo único, Three.js via CDN, publicado no GitHub Pages.
+
+---
+
+Feito pelo **Estúdio Rick Digital — Sites que Vendem**
+📲 WhatsApp: (11) 98942-6415
